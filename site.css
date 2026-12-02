@@ -1,0 +1,282 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: #15213a;
+  background: #f7f9fd;
+  --coco-blue: #3656b5;
+  --flex-green: #087f8c;
+  --line: #dce4f0;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.paper, .overview, .results, .citation {
+  box-sizing: border-box;
+  width: min(calc(100% - 3rem), 68rem);
+  margin-inline: auto;
+}
+
+.paper {
+  padding-block: clamp(2.25rem, 5vw, 4.5rem) 2.25rem;
+  text-align: center;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.project-name {
+  display: block;
+  color: var(--coco-blue);
+  font-size: clamp(2.65rem, 6vw, 4.5rem);
+  letter-spacing: -.065em;
+  line-height: 1;
+}
+
+.flex-name {
+  color: var(--flex-green);
+}
+
+.paper-title {
+  display: block;
+  max-width: 47rem;
+  margin: 1.1rem auto 0;
+  font-size: clamp(1.25rem, 2.7vw, 2rem);
+  font-weight: 620;
+  letter-spacing: -.026em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.authors {
+  color: #41516f;
+  margin-block: 1rem 1.4rem;
+  font-size: 1rem;
+}
+
+.authors a {
+  color: var(--coco-blue);
+  text-decoration-thickness: .06em;
+  text-underline-offset: .2em;
+  white-space: nowrap;
+}
+
+.resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  justify-content: center;
+}
+
+.resources a {
+  border: 1px solid #ccd6e8;
+  background: white;
+  color: #27375e;
+  border-radius: .55rem;
+  padding: .65rem 1.05rem;
+  font: 600 .95rem/1.25 Inter, "Segoe UI", system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.resources .primary {
+  background: #283a79;
+  border-color: #283a79;
+  color: white;
+}
+
+.resources a:hover {
+  box-shadow: 0 0 0 2px #c4d0f2;
+}
+
+:focus-visible {
+  outline: 3px solid #4460bc;
+  outline-offset: 3px;
+}
+
+.overview, .results, .citation {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  letter-spacing: -.025em;
+  margin-bottom: 1rem;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  color: #41516f;
+  line-height: 1.65;
+}
+
+.intro p {
+  text-wrap: pretty;
+}
+
+.intro h2 {
+  color: #15213a;
+}
+
+.intro p + p {
+  margin-top: .6rem;
+}
+
+.workflow, .viewer {
+  margin: 0;
+  background: white;
+  overflow: hidden;
+  border: 1px solid #d7e0ee;
+  border-radius: .9rem;
+  box-shadow: 0 12px 32px #2235690d;
+}
+
+.workflow a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.workflow img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.movies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.screen {
+  position: relative;
+}
+
+.viewer video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: white;
+}
+
+.play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 1px solid #ffffffa0;
+  border-radius: 50%;
+  background: #17264ede;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 16px #15213a40;
+}
+
+.play:hover {
+  background: #283a79;
+}
+
+.play span {
+  width: 0;
+  height: 0;
+  margin-left: .2rem;
+  border-block: .5rem solid transparent;
+  border-left: .8rem solid currentColor;
+}
+
+figcaption {
+  border-top: 1px solid #e7ecf4;
+  padding: 1rem 1.25rem 1.15rem;
+  line-height: 1.55;
+}
+
+figcaption h3 {
+  font-size: 1.08rem;
+  margin-bottom: .2rem;
+}
+
+figcaption p {
+  color: #445470;
+}
+
+.citation-card {
+  position: relative;
+  border: 1px solid #253654;
+  border-radius: .75rem;
+  background: #16233b;
+  color: #edf2ff;
+}
+
+.citation-card pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font: .9rem/1.6 Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.citation-card code {
+  font: inherit;
+}
+
+.copy-citation {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  border: 1px solid #8394b4;
+  border-radius: .4rem;
+  padding: .42rem .65rem;
+  background: #253654;
+  color: #fff;
+  cursor: pointer;
+  font: 600 .9rem/1.25 Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+.copy-citation:hover {
+  background: #354a70;
+}
+
+.citation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.25rem;
+  margin-top: .65rem;
+  overflow-wrap: anywhere;
+}
+
+.citation-links a {
+  color: var(--coco-blue);
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 43rem) {
+  .paper, .overview, .results, .citation {
+    width: calc(100% - 1.5rem);
+  }
+
+  .movies {
+    grid-template-columns: 1fr;
+  }
+
+  .citation-card:has(.copy-citation:not([hidden])) pre {
+    padding-top: 3.1rem;
+  }
+
+  figcaption {
+    padding-inline: .9rem;
+  }
+}

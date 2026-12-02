@@ -1,0 +1,4 @@
+root: ./
+structure:
+  readme: project.md
+  summary: SUMMARY.md

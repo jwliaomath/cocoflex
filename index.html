@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CoCoFlex models continuous conformational variation from cryo-EM particle images. Explore the workflow, results, and preprint.">
+  <title>CoCoFlex</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="paper">
+      <h1><span class="project-name">CoCo<span class="flex-name">Flex</span></span><span class="paper-title">Steering a pretrained structure generator with cryo-EM particle images to model continuous conformational variation</span></h1>
+      <p class="authors"><a href="https://jwliaomath.github.io/">Junwen Liao</a>, <a href="https://smart.org.cn/en/faculty/humingxu">Mingxu Hu</a>, and <a href="https://matbc.github.io/">Chenglong Bao</a></p>
+      <nav class="resources" aria-label="Research resources">
+        <a class="primary" href="https://langtaosha.org.cn/lts/en/preprint/view/403">Preprint</a>
+        <a href="https://doi.org/10.5281/zenodo.24097400">Zenodo data</a>
+        <a href="https://www.cocoproject.org.cn/#cocofold-cocoflex">Use CoCoFlex in CoCo</a>
+      </nav>
+    </header>
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="intro">
+        <h2 id="overview-title">Overview</h2>
+        <p>CoCoFlex models continuous conformational variation from cryo-EM particle images as an ensemble of atomic structures. It learns a latent coordinate for each particle and a shared modulator to steer the frozen Protenix-mini structure generator.</p>
+        <p>In <strong>CoCo</strong>, a CoCoFlex job starts from a CoCoFold refinement and uses the same particles and poses.</p>
+      </div>
+      <figure class="workflow">
+        <a href="assets/workflow.webp" aria-label="Open the full-resolution workflow figure">
+          <img src="assets/workflow.webp" width="2200" height="1381" alt="CoCoFold2 refines a canonical pair representation against particle images. CoCoFlex uses a shared modulator and particle latents to steer the frozen diffusion module and generate an atomic ensemble.">
+        </a>
+        <figcaption>
+          <h3>CoCoFlex workflow</h3>
+          <p>CoCoFold2 first refines a shared structural representation. CoCoFlex then learns how each particle conditions the frozen generator. Figure 1 from the preprint, CC BY-NC-ND 4.0.</p>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <h2 id="results-title">Conformational motion</h2>
+      <div class="movies">
+        <figure class="viewer">
+          <div class="screen">
+            <video controls playsinline preload="none" width="1920" height="1080"
+                   poster="assets/cahra.webp" src="assets/cahra.mp4" aria-labelledby="cahra-title">
+              <a href="assets/cahra.mp4">Open the CAHRA video</a>
+            </video>
+            <button type="button" class="play" aria-label="Play CAHRA video" hidden><span aria-hidden="true"></span></button>
+          </div>
+          <figcaption>
+            <h3 id="cahra-title">CAHRA Challenge 2</h3>
+            <p>The gray reference and colored CoCoFlex structures open and close, paired by domain opening angle.</p>
+          </figcaption>
+        </figure>
+        <figure class="viewer">
+          <div class="screen">
+            <video controls playsinline preload="none" width="1920" height="1080"
+                   poster="assets/her2.webp" src="assets/her2.mp4" aria-labelledby="her2-title">
+              <a href="assets/her2.mp4">Open the HER2 video</a>
+            </video>
+            <button type="button" class="play" aria-label="Play HER2 video" hidden><span aria-hidden="true"></span></button>
+          </div>
+          <figcaption>
+            <h3 id="her2-title">HER2–Fab complex</h3>
+            <p>PC1 and PC3 show trastuzumab Fab swing and elbow bending. PC4 highlights motion of the pertuzumab Fab.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="citation" aria-labelledby="cite-title">
+      <h2 id="cite-title">Citation</h2>
+      <div class="citation-card">
+        <button class="copy-citation" type="button" hidden>Copy BibTeX</button>
+        <pre><code id="bibtex-entry">@misc{liao2026cocoflex,
+  author       = {Liao, Junwen and Hu, Mingxu and Bao, Chenglong},
+  title        = {{CoCoFlex}: steering a pretrained structure generator
+                  with {cryo-EM} particle images to model continuous
+                  conformational variation},
+  year         = {2026},
+  howpublished = {LangTaoSha Preprint Server},
+  doi          = {10.65215/LTSpreprints.2026.11.26.000403},
+  url          = {https://doi.org/10.65215/LTSpreprints.2026.11.26.000403}
+}</code></pre>
+      </div>
+      <div class="citation-links">
+        <a href="assets/cocoflex.bib" download>Download BibTeX</a>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
